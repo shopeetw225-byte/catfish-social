@@ -14,18 +14,22 @@ export function App() {
   } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const lastRequest = useRef<{ content: string; style: string } | null>(null);
+  const lastRequest = useRef<{
+    content: string;
+    style: string;
+    layout: string;
+  } | null>(null);
 
   const handleGenerate = useCallback(
-    async (content: string, style: string) => {
-      lastRequest.current = { content, style };
+    async (content: string, style: string, layout: string) => {
+      lastRequest.current = { content, style, layout };
       setLoading(true);
       setError(null);
       try {
         const res = await fetch("/api/generate/four-grid", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ content, style }),
+          body: JSON.stringify({ content, style, layout }),
         });
         if (!res.ok) {
           if (res.status >= 500) {
@@ -50,7 +54,8 @@ export function App() {
 
   const handleRetry = useCallback(() => {
     if (lastRequest.current) {
-      handleGenerate(lastRequest.current.content, lastRequest.current.style);
+      const { content, style, layout } = lastRequest.current;
+      handleGenerate(content, style, layout);
     }
   }, [handleGenerate]);
 
