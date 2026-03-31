@@ -9,6 +9,7 @@ ENVIRONMENT = "production"
 binding = "DB"
 database_name = "catfish-db"
 database_id = ""
+migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "SESSION"
