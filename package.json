@@ -1,0 +1,16 @@
+{
+  "name": "catfish-social",
+  "version": "0.0.1",
+  "private": true,
+  "description": "貓魚社群助手 — AI 內容生成平台",
+  "scripts": {
+    "dev:web": "pnpm --filter @catfish/web dev",
+    "dev:api": "pnpm --filter @catfish/api dev",
+    "build": "pnpm -r build",
+    "deploy": "pnpm --filter @catfish/api deploy",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "keywords": ["ai", "content-generation", "gemini", "cloudflare-workers"],
+  "license": "MIT",
+  "packageManager": "pnpm@10.8.0"
+}
