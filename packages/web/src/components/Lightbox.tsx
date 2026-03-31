@@ -26,9 +26,22 @@ export function Lightbox({
     };
   }, []);
 
+  // Document-level ESC listener so closing works even when focus escapes
+  // the overlay (e.g. after download triggers an <a> click in WebKit).
+  useEffect(() => {
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", onEsc);
+    return () => document.removeEventListener("keydown", onEsc);
+  }, [onClose]);
+
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") return; // handled by document listener
       if (e.key === "Tab") {
         e.preventDefault();
         if (e.shiftKey) {
@@ -46,7 +59,7 @@ export function Lightbox({
         }
       }
     },
-    [onClose]
+    []
   );
 
   return (
