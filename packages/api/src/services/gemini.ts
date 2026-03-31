@@ -18,23 +18,24 @@ export async function generateFourGrid(
 
   const prompt = buildFourGridPrompt(content, style, layout);
 
+  // gemini-2.0-flash-preview-image-generation supports native image output
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${apiKey}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
-          responseModalities: ["IMAGE", "TEXT"],
-          responseMimeType: "image/png",
+          responseModalities: ["IMAGE"],
         },
       }),
     }
   );
 
   if (!response.ok) {
-    throw new Error(`Gemini API error: ${response.status}`);
+    const errBody = await response.text().catch(() => "");
+    throw new Error(`Gemini API error: ${response.status} ${errBody.slice(0, 200)}`);
   }
 
   const data = (await response.json()) as {
