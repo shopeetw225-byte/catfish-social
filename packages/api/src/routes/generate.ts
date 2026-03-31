@@ -96,6 +96,10 @@ function withErrorHandling(
       if (msg.includes("Gemini did not return an image")) {
         return c.json({ error: "generation produced no image, try rephrasing" }, 422);
       }
+      if (msg.startsWith("splitImage:")) {
+        console.error("[generate] image split error:", msg);
+        return c.json({ error: "image processing failed" }, 500);
+      }
       console.error("[generate] error:", msg);
       return c.json({ error: "generation failed" }, 500);
     }
