@@ -47,6 +47,7 @@ export function GridPreview({
   const [downloaded, setDownloaded] = useState<DownloadKey | null>(null);
   const [downloading, setDownloading] = useState<DownloadKey | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastCanRetry, setToastCanRetry] = useState(false);
   const timerRef = useRef<number | null>(null);
 
   const isDownloading = useCallback(
@@ -57,6 +58,7 @@ export function GridPreview({
   useEffect(() => {
     if (!error) return;
     setToastMessage(error);
+    setToastCanRetry(true);
   }, [error]);
 
   useEffect(
@@ -87,6 +89,7 @@ export function GridPreview({
         showDownloaded(key);
       } catch {
         setToastMessage("下載失敗，請稍後再試");
+        setToastCanRetry(false);
       } finally {
         setDownloading(null);
       }
@@ -143,15 +146,54 @@ export function GridPreview({
     );
   }, [lightboxState, runDownload]);
 
+  const closeToast = useCallback(() => {
+    setToastMessage(null);
+    setToastCanRetry(false);
+  }, []);
+
+  const toast = toastMessage && (
+    <div
+      role="alert"
+      className="fixed right-4 bottom-4 z-50 w-[min(90vw,360px)] rounded-xl border border-red-200 bg-white p-4 shadow-xl"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm text-red-700">{toastMessage}</p>
+        <button
+          type="button"
+          onClick={closeToast}
+          aria-label="關閉錯誤通知"
+          className="rounded px-1 text-gray-400 hover:text-gray-600"
+        >
+          ✕
+        </button>
+      </div>
+      {toastCanRetry && (
+        <button
+          type="button"
+          onClick={() => {
+            closeToast();
+            onRetry();
+          }}
+          className="mt-3 rounded-md bg-red-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-600 transition"
+        >
+          重試
+        </button>
+      )}
+    </div>
+  );
+
   // Loading state
   if (loading) {
     return (
-      <div className="flex items-center justify-center rounded-xl border-2 border-dashed border-gray-200 min-h-[400px]">
-        <div className="text-center space-y-3">
-          <div className="animate-spin text-4xl">🐟</div>
-          <p className="text-sm text-gray-500">AI 正在生成四格圖...</p>
+      <>
+        <div className="flex items-center justify-center rounded-xl border-2 border-dashed border-gray-200 min-h-[400px]">
+          <div className="text-center space-y-3">
+            <div className="animate-spin text-4xl">🐟</div>
+            <p className="text-sm text-gray-500">AI 正在生成四格圖...</p>
+          </div>
         </div>
-      </div>
+        {toast}
+      </>
     );
   }
 
@@ -159,7 +201,7 @@ export function GridPreview({
   if (!result) {
     return (
       <>
-        <div className="flex items-center justify-center rounded-xl border-2 border-dashed border-gray-200 min-h-[400px]">
+        <div className="flex items-center justify-center rounded-xl border-2 border-dashed border-blue-200 min-h-[400px]">
           <div className="text-center space-y-2 px-6">
             <p className="text-4xl">🐱🐟</p>
             <p className="text-sm text-gray-400">
@@ -167,36 +209,7 @@ export function GridPreview({
             </p>
           </div>
         </div>
-        {toastMessage && (
-          <div
-            role="alert"
-            className="fixed right-4 bottom-4 z-50 w-[min(90vw,360px)] rounded-xl border border-red-200 bg-white p-4 shadow-xl"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-sm text-red-700">{toastMessage}</p>
-              <button
-                type="button"
-                onClick={() => setToastMessage(null)}
-                aria-label="關閉錯誤通知"
-                className="rounded px-1 text-gray-400 hover:text-gray-600"
-              >
-                ✕
-              </button>
-            </div>
-            {error && (
-              <button
-                type="button"
-                onClick={() => {
-                  setToastMessage(null);
-                  onRetry();
-                }}
-                className="mt-3 rounded-md bg-red-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-600 transition"
-              >
-                重試
-              </button>
-            )}
-          </div>
-        )}
+        {toast}
       </>
     );
   }
@@ -222,7 +235,10 @@ export function GridPreview({
             src={`data:image/png;base64,${result.full}`}
             alt="四格圖完整預覽"
             className="w-full"
-            onError={() => setToastMessage("圖片載入失敗，請重新生成")}
+            onError={() => {
+              setToastMessage("圖片載入失敗，請重新生成");
+              setToastCanRetry(false);
+            }}
           />
         </button>
 
@@ -245,7 +261,10 @@ export function GridPreview({
                   src={`data:image/png;base64,${result.grids[item.key]}`}
                   alt={`四格圖${item.label}子圖`}
                   className="w-full"
-                  onError={() => setToastMessage("子圖載入失敗，請重新生成")}
+                  onError={() => {
+                    setToastMessage("子圖載入失敗，請重新生成");
+                    setToastCanRetry(false);
+                  }}
                 />
               </button>
               <button
@@ -260,7 +279,7 @@ export function GridPreview({
                 {isDownloading(item.key)
                   ? "下載中"
                   : downloaded === item.key
-                    ? "✓"
+                    ? "✓ 已下載"
                     : item.arrow}
               </button>
             </div>
@@ -315,36 +334,7 @@ export function GridPreview({
           />
         )}
       </div>
-      {toastMessage && (
-        <div
-          role="alert"
-          className="fixed right-4 bottom-4 z-50 w-[min(90vw,360px)] rounded-xl border border-red-200 bg-white p-4 shadow-xl"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <p className="text-sm text-red-700">{toastMessage}</p>
-            <button
-              type="button"
-              onClick={() => setToastMessage(null)}
-              aria-label="關閉錯誤通知"
-              className="rounded px-1 text-gray-400 hover:text-gray-600"
-            >
-              ✕
-            </button>
-          </div>
-          {error && (
-            <button
-              type="button"
-              onClick={() => {
-                setToastMessage(null);
-                onRetry();
-              }}
-              className="mt-3 rounded-md bg-red-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-600 transition"
-            >
-              重試
-            </button>
-          )}
-        </div>
-      )}
+      {toast}
     </>
   );
 }

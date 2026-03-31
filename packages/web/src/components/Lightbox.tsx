@@ -53,12 +53,15 @@ export function Lightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="圖片放大預覽"
+      aria-label={alt}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm"
       onClick={onClose}
       onKeyDown={handleKeyDown}
     >
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-black/45 px-2 py-1 backdrop-blur-sm">
+      <div
+        className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-black/45 px-2 py-1 backdrop-blur-sm"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           ref={downloadRef}
           type="button"
