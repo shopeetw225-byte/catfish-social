@@ -19,10 +19,10 @@ export function Lightbox({
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     downloadRef.current?.focus();
     return () => {
-      prev?.focus();
+      previouslyFocused?.focus();
     };
   }, []);
 
