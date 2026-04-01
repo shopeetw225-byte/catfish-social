@@ -83,7 +83,7 @@ export function Lightbox({
             onDownload();
           }}
           aria-label={downloadLabel}
-          className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-white transition"
+          className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-warm-900 hover:bg-white transition"
         >
           ⬇ 下載
         </button>

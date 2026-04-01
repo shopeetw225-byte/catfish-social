@@ -154,7 +154,7 @@ export function GridPreview({
   const toast = toastMessage && (
     <div
       role="alert"
-      className="fixed right-4 bottom-4 z-50 w-[min(90vw,360px)] rounded-xl border border-red-200 bg-white p-4 shadow-xl"
+      className="fixed right-4 bottom-4 z-50 w-[min(90vw,360px)] rounded-[10px] border border-warm-200 bg-warm-100 p-4 shadow-xl"
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm text-red-700">{toastMessage}</p>
@@ -162,7 +162,7 @@ export function GridPreview({
           type="button"
           onClick={closeToast}
           aria-label="關閉錯誤通知"
-          className="rounded px-1 text-gray-400 hover:text-gray-600"
+          className="rounded px-1 text-warm-600 hover:text-warm-900"
         >
           ✕
         </button>
@@ -174,7 +174,7 @@ export function GridPreview({
             closeToast();
             onRetry();
           }}
-          className="mt-3 rounded-md bg-red-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-600 transition"
+          className="mt-3 rounded-[10px] bg-gradient-to-r from-magenta-500 via-coral-500 to-amber-500 px-4 py-1.5 text-sm font-semibold text-white hover:from-magenta-600 hover:via-coral-600 hover:to-amber-500 transition"
         >
           重試
         </button>
@@ -186,10 +186,10 @@ export function GridPreview({
   if (loading) {
     return (
       <>
-        <div className="flex items-center justify-center rounded-xl border-2 border-dashed border-gray-200 min-h-[400px]">
+        <div className="flex items-center justify-center rounded-[10px] border-2 border-dashed border-warm-200 min-h-[400px]">
           <div className="text-center space-y-3">
             <div className="animate-spin text-4xl">🐟</div>
-            <p className="text-sm text-gray-500">AI 正在生成四格圖...</p>
+            <p className="text-sm text-warm-600">AI 正在生成四格圖...</p>
           </div>
         </div>
         {toast}
@@ -201,10 +201,10 @@ export function GridPreview({
   if (!result) {
     return (
       <>
-        <div className="flex items-center justify-center rounded-xl border-2 border-dashed border-blue-200 min-h-[400px]">
+        <div className="flex items-center justify-center rounded-[10px] border-2 border-dashed border-warm-200 min-h-[400px]">
           <div className="text-center space-y-2 px-6">
             <p className="text-4xl">🐱🐟</p>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-warm-600">
               輸入描述文字並點擊生成，四格圖將在此顯示
             </p>
           </div>
@@ -229,7 +229,7 @@ export function GridPreview({
               `catfish-${style}-full.png`
             )
           }
-          className="block w-full rounded-xl overflow-hidden shadow-lg cursor-zoom-in hover:shadow-xl transition-shadow"
+          className="block w-full rounded-[10px] overflow-hidden shadow-lg cursor-zoom-in hover:shadow-xl transition-shadow"
         >
           <img
             src={`data:image/png;base64,${result.full}`}
@@ -274,7 +274,7 @@ export function GridPreview({
                 }}
                 disabled={downloadBusy}
                 aria-label={`下載${item.label}子圖`}
-                className="absolute top-1 right-1 inline-flex min-w-12 items-center justify-center rounded bg-white px-1.5 py-0.5 text-xs text-gray-700 shadow-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 transition"
+                className="absolute top-1 right-1 inline-flex min-w-12 items-center justify-center rounded bg-warm-100/90 px-1.5 py-0.5 text-xs text-warm-600 shadow-sm hover:bg-warm-100 disabled:cursor-not-allowed disabled:opacity-60 transition"
               >
                 {isDownloading(item.key)
                   ? "下載中"
@@ -295,13 +295,13 @@ export function GridPreview({
             }}
             disabled={downloadBusy}
             aria-label={`下載完整四格圖（catfish-${style}-full.png）`}
-            className="flex-1 rounded-lg bg-green-500 py-2 text-white text-sm font-medium hover:bg-green-600 disabled:opacity-60 disabled:cursor-not-allowed transition"
+            className="flex-1 rounded-[10px] bg-gradient-to-r from-magenta-500 via-coral-500 to-amber-500 py-2.5 text-white text-sm font-semibold hover:from-magenta-600 hover:via-coral-600 hover:to-amber-500 disabled:opacity-60 disabled:cursor-not-allowed transition"
           >
             {isDownloading("full")
               ? "下載中..."
               : downloaded === "full"
                 ? "✓ 已下載"
-                : "📥 下載完整圖"}
+                : "下載完整圖"}
           </button>
           <button
             type="button"
@@ -311,13 +311,13 @@ export function GridPreview({
             disabled={downloadBusy}
             aria-label="打包下載全部 5 張圖片"
             aria-busy={isDownloading("zip")}
-            className="flex-1 rounded-lg bg-blue-500 py-2 text-white text-sm font-medium hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed transition"
+            className="flex-1 rounded-[10px] border border-warm-200 bg-warm-100 py-2.5 text-warm-600 text-sm font-medium hover:border-coral-500 disabled:opacity-60 disabled:cursor-not-allowed transition"
           >
             {isDownloading("zip")
-              ? "⟳ 打包中…"
+              ? "打包中…"
               : downloaded === "zip"
                 ? "✓ 已下載"
-                : "📦 ZIP 打包下載"}
+                : "ZIP 打包下載"}
           </button>
         </div>
 

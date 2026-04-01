@@ -34,22 +34,22 @@ export function GenerateForm({ onGenerate, loading }: Props) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-semibold text-warm-900 mb-2">
           輸入內容
         </label>
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="輸入你想生成四格圖的內容，例如：&#10;&#10;AI 時代必備的四個技能：&#10;1. 提示詞工程&#10;2. 數據分析&#10;3. 自動化思維&#10;4. 持續學習"
-          className="w-full h-40 rounded-xl border border-gray-200 p-4 text-sm
-                     focus:border-blue-400 focus:ring-2 focus:ring-blue-100
-                     resize-none"
+          className="w-full h-40 rounded-[10px] border border-warm-200 bg-warm-100 p-4 text-sm text-warm-900 placeholder:text-warm-300
+                     focus:border-coral-500 focus:ring-2 focus:ring-coral-100
+                     resize-none transition"
         />
       </div>
 
       {/* Style selector - visual appearance */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-semibold text-warm-900 mb-2">
           風格
         </label>
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
@@ -60,8 +60,8 @@ export function GenerateForm({ onGenerate, loading }: Props) {
               className={`rounded-lg px-2 py-1.5 text-xs font-medium transition
                 ${
                   style === s.value
-                    ? "bg-blue-500 text-white shadow-sm"
-                    : "bg-white text-gray-600 border border-gray-200 hover:border-blue-300"
+                    ? "bg-coral-600 text-white shadow-sm"
+                    : "bg-warm-100 text-warm-600 border border-warm-200 hover:border-coral-600"
                 }`}
             >
               {s.emoji} {s.label}
@@ -72,7 +72,7 @@ export function GenerateForm({ onGenerate, loading }: Props) {
 
       {/* Layout selector - information architecture */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-semibold text-warm-900 mb-2">
           佈局
         </label>
         <div className="grid grid-cols-3 gap-1.5">
@@ -83,13 +83,13 @@ export function GenerateForm({ onGenerate, loading }: Props) {
               className={`rounded-lg px-2 py-2 text-left transition
                 ${
                   layout === l.value
-                    ? "bg-purple-500 text-white shadow-sm"
-                    : "bg-white text-gray-600 border border-gray-200 hover:border-purple-300"
+                    ? "bg-magenta-500 text-white shadow-sm"
+                    : "bg-warm-100 text-warm-600 border border-warm-200 hover:border-magenta-500"
                 }`}
             >
               <span className="block text-xs font-medium">{l.label}</span>
               <span
-                className={`block text-[10px] ${layout === l.value ? "text-purple-100" : "text-gray-400"}`}
+                className={`block text-[10px] ${layout === l.value ? "text-white/70" : "text-warm-600"}`}
               >
                 {l.desc}
               </span>
@@ -101,13 +101,13 @@ export function GenerateForm({ onGenerate, loading }: Props) {
       <button
         onClick={() => onGenerate(content, style, layout)}
         disabled={loading || !content.trim()}
-        className="w-full rounded-xl bg-gradient-to-r from-blue-500 to-purple-500
-                   py-3 text-white font-medium shadow-lg
-                   hover:from-blue-600 hover:to-purple-600
+        className="w-full rounded-[10px] bg-gradient-to-r from-magenta-500 via-coral-500 to-amber-500
+                   py-4 text-white font-semibold text-lg shadow-lg
+                   hover:from-magenta-600 hover:via-coral-600 hover:to-amber-500
                    disabled:opacity-50 disabled:cursor-not-allowed
                    transition"
       >
-        {loading ? "生成中..." : "🎨 生成四格圖"}
+        {loading ? "生成中..." : "生成四格圖"}
       </button>
     </div>
   );

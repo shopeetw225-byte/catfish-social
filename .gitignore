@@ -10,3 +10,8 @@ dist/
 *.log
 coverage/
 .turbo/
+.playwright-mcp/
+.gstack/
+*.png
+tsconfig.tsbuildinfo
+pnpm-approved-builds.json

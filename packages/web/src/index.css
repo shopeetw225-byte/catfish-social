@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  --color-warm-50: #fdf8f4;
+  --color-warm-100: #fffbf7;
+  --color-warm-200: #e8ddd5;
+  --color-warm-300: #a89e98;
+  --color-warm-600: #7a706a;
+  --color-warm-900: #2d2926;
+
+  --color-coral-100: #fde8ec;
+  --color-coral-500: #e8637a;
+  --color-coral-600: #d94e6a;
+
+  --color-magenta-500: #b24592;
+  --color-magenta-600: #9c3a80;
+
+  --color-amber-500: #f2994a;
+}

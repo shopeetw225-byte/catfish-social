@@ -60,12 +60,12 @@ export function App() {
   }, [handleGenerate]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
-      <header className="border-b bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto max-w-5xl px-4 py-4 flex items-center gap-3">
+    <div className="min-h-screen bg-warm-50 font-sans">
+      <header className="bg-transparent backdrop-blur-sm">
+        <div className="mx-auto max-w-5xl px-4 h-16 flex items-center gap-3">
           <span className="text-2xl">🐱🐟</span>
-          <h1 className="text-xl font-bold text-gray-900">貓魚社群助手</h1>
-          <span className="text-sm text-gray-500">AI 四格圖生成器</span>
+          <h1 className="text-xl font-extrabold text-warm-900">貓魚社群助手</h1>
+          <span className="text-sm text-warm-600">AI 四格圖生成器</span>
         </div>
       </header>
 
@@ -80,8 +80,8 @@ export function App() {
         />
       </main>
 
-      <footer className="border-t bg-white/50 mt-auto">
-        <div className="mx-auto max-w-5xl px-4 py-4 text-center text-sm text-gray-400">
+      <footer className="mt-auto">
+        <div className="mx-auto max-w-5xl px-4 py-4 text-center text-sm text-warm-600">
           貓魚社群助手 &copy; 2026
         </div>
       </footer>
