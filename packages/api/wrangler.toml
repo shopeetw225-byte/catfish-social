@@ -13,8 +13,7 @@ migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "SESSION"
-# Non-empty placeholder to satisfy Wrangler config validation in CI/local builds.
-id = "00000000000000000000000000000000"
+id = "189e3b4e550c4dc8b7c7c68c719b9825"
 
 [ai]
 binding = "AI"
