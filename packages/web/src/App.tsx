@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { GenerateForm } from "./components/GenerateForm";
 import { GridPreview } from "./components/GridPreview";
+import { StyleShowcase } from "./components/StyleShowcase";
 
 export function App() {
   const [result, setResult] = useState<{
@@ -69,7 +70,9 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 grid md:grid-cols-2 gap-8">
+      <main className="mx-auto max-w-5xl px-4 py-8">
+        <StyleShowcase />
+        <div className="grid md:grid-cols-2 gap-8">
         <GenerateForm onGenerate={handleGenerate} loading={loading} />
         <GridPreview
           result={result}
@@ -78,6 +81,7 @@ export function App() {
           error={error}
           onRetry={handleRetry}
         />
+        </div>
       </main>
 
       <footer className="mt-auto">
